@@ -1,0 +1,4 @@
+---
+name: "personal"
+# Core versions this layer works with (PEP 440 style range).
+requires_core: ">=0.1"

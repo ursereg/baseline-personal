@@ -1,0 +1,14 @@
+---
+# One age key per controller. Run `baseline init` on each controller listed below: it creates
+# the key (~/.config/sops/age/keys.txt) and prints its public key. Replace each
+# age1placeholder<controller> with that public key.  # owner: fill in recipients
+creation_rules:
+  # shared by every controller that uses this layer: eet PIAPN003392
+  - path_regex: secrets/common\.sops\.yaml$
+    age: age1placeholdereet,age1placeholderPIAPN003392
+  # eet only
+  - path_regex: secrets/eet\.sops\.yaml$
+    age: age1placeholdereet
+  # PIAPN003392 only
+  - path_regex: secrets/PIAPN003392\.sops\.yaml$
+    age: age1placeholderPIAPN003392

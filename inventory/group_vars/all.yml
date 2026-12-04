@@ -1,0 +1,3 @@
+---
+# Source names from sources.yml rendered as `name:` git URL shortcuts on every host of this layer.
+git_url_shortcuts: [gitea, github]  # owner: confirm
