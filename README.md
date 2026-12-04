@@ -56,9 +56,11 @@ Prefer, in this order:
    `secret` is `{layer: <layer>, key: '<file stem>.<key path>'}`), allowed only when the host
    sets `git_credentials_allowed: true`. Use it only on machines where nobody else has root.
 
-`git_url_shortcuts` (a layer var) adds git `url.<base>.insteadOf` shortcuts, for example
-`{prefix: "gl:", url: "https://gitea.example/"}`-style entries as the git role documents. For
-hosts that block SSH on port 22 set `ssh_git_over_443: true`.
+`git_url_shortcuts` (a layer var) is a list of source names from the machine's `sources.yml`,
+for example `[gitea, github]`. Each host gets `git clone <name>:<repo>` shortcuts for the union
+of the names its layers list; the prefixes come from `sources.yml` only. For hosts where only
+port 443 is open, `ssh_git_over_443: [github, gitlab]` (any subset) sends git over SSH to those
+providers on port 443, with their published host keys pinned.
 
 Other layer vars: `vscode_settings_extra`, `vscode_install`, `edge_install`.
 
