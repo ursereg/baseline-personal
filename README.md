@@ -2,7 +2,7 @@
 
 A baseline layer: data only, no code that baseline runs. Check it with `baseline layer check`
 (the pre-commit hook in this repo does the same), then list it as a layer in the machine's
-baseline config.
+baseline config. A layer's `ref:` there is a branch or tag, not a commit id.
 
 ## Layer hook files
 
@@ -19,7 +19,7 @@ that someone else made is left alone with a warning).
 | `files/git/gitdirs` | the git config's `[include]` and `[includeIf]` lines | one entry per line, `#` comments; `default` includes the layer's file unconditionally, any other entry is used verbatim as `gitdir:<pattern>` (end it with `/`, or git silently never matches) |
 | `files/vscode/settings.json` | merged into `~/.config/Code/User/settings.json` | a JSON object; layers merge in order (objects deeply, lists concatenated), `vscode_settings_extra` last; baseline owns only the leaves and list items it sets |
 | `files/vscode/extensions.txt` | installed with `code --install-extension` | `publisher.name@version`, one per line, `#` comments; any other line fails the run naming the layer and line |
-| `files/vscode/vsix.yml` | `<data>/vscode-vsix/<name>-<version>.vsix`, then installed | a list of `{name: publisher.name, version, url, sha256}`; `name` and `version` must match the package's own ID and version; each file is fetched and sha256-verified on the controller, so it needs the network or a warm pin cache |
+| `files/vscode/vsix.yml` | `<data>/baseline/vscode-vsix/<name>-<version>.vsix`, then installed | a list of `{name: publisher.name, version, url, sha256}`; `name` and `version` must match the package's own ID and version; each file is fetched and sha256-verified on the controller, so it needs the network or a warm pin cache |
 | `files/vscode/absent.txt` | uninstalled | extension IDs, one per line, `#` comments; removed whoever installed them, wherever the layer applies |
 | `files/ca/*.pem` | the system trust store, or a user bundle | public certificates only (`-----BEGIN CERTIFICATE-----` blocks); a private key or any other content fails the run |
 
@@ -55,6 +55,9 @@ Prefer, in this order:
 3. A delivered token, opt-in: `git_credentials` (a list of `{url, username, secret}`, where
    `secret` is `{layer: <layer>, key: '<file stem>.<key path>'}`), allowed only when the host
    sets `git_credentials_allowed: true`. Use it only on machines where nobody else has root.
+
+A layer may add its own credential helpers in `files/git/config`. baseline's delivered-token
+stanzas are rendered last, so a layer's helper never receives the delivered token.
 
 `git_url_shortcuts` (a layer var) is a list of source names from the machine's `sources.yml`,
 for example `[gitea, github]`. Each host gets `git clone <name>:<repo>` shortcuts for the union
